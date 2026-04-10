@@ -1,22 +1,35 @@
-import { createContext, useContext, useState } from "react";
-
-// TODO: замінити на getInventory() з inventoryApi.js
-const MOCK_ITEMS = [
-  { id: "1", inventory_name: "Томас", description: "котик" },
-  { id: "2", inventory_name: "Джеррі", description: "котик" },
-  { id: "3", inventory_name: "Пай", description: "котик" }
-];
+import { createContext, useContext, useState, useCallback, useEffect } from "react";
+// Імпортуємо конкретні функції
+import { getInventory } from "../services/inventoryApi.js";
 
 const InventoryContext = createContext();
 
 export function InventoryProvider({ children }) {
-  // TODO: замінити useState(MOCK_ITEMS) на useState([])
-  // TODO: додати useEffect(() => { getInventory().then(setItems).catch(...).finally(...) }, [])
-  // TODO: додати loading і error стейти
-  const [items, setItems] = useState(MOCK_ITEMS);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(false); // Виправлено: просто false
+  const [error, setError] = useState(null);
+
+  const fetchAll = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      // Викликаємо функцію напряму, як імпортували
+      const data = await getInventory(); 
+      setItems(data);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // Викликаємо завантаження при монтуванні компонента
+  useEffect(() => {
+    fetchAll();
+  }, [fetchAll]);
 
   return (
-    <InventoryContext.Provider value={{ items, setItems }}>
+    <InventoryContext.Provider value={{ items, loading, error, fetchAll }}>
       {children}
     </InventoryContext.Provider>
   );

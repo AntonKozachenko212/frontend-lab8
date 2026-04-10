@@ -1,4 +1,4 @@
-const BASE = "";
+const BASE = "http://localhost:3001";
 
 export const getInventory = () =>
   fetch(`${BASE}/inventory`).then((r) => {
@@ -12,4 +12,4 @@ export const getInventoryItem = (id) =>
     return r.json();
   });
 
-export const getPhotoUrl = (id) => `/inventory/${id}/photo`;
+export const getPhotoUrl = (id) => `${BASE}/inventory/${id}/photo`;

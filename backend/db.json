@@ -1,0 +1,7 @@
+{
+  "inventory": [
+    { "id": "1", "inventory_name": "Томас", "description": "Кіт (Томас)" },
+    { "id": "2", "inventory_name": "Джеррі", "description": "Кіт (Джеррі (ворог Тома))" },
+    { "id": "3", "inventory_name": "Пай", "description": "Кіт (як земальний пай)"}
+  ]
+}
